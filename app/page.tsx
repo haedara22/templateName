@@ -57,45 +57,255 @@ type LaptopData = {
   os: string;
 };
 
-const cameraLocations = ["داخلية", "خارجية"];
-const cameraTypes = ["IP", "تناظرية"];
-const brands = ["Hikvision", "Dahua", "Uniview", "TP-Link"];
-const resolutions = ["2MP", "4MP", "5MP", "8MP"];
-const lenses = ["ثابتة 2.8mm", "ثابتة 3.6mm", "متغيرة 2.8-12mm"];
-const shapes = ["رصاصة", "قبة", "عين"];
-const audioOptions = ["مع صوت", "بدون صوت"];
+// ============================================================
+// BILINGUAL OPTION LISTS
+// Each option supports { ar, en } for true bilingual generation
+// ============================================================
 
-const recorderTypes = ["NVR", "DVR"];
-const channelOptions = ["4 قناة", "8 قناة", "16 قناة", "32 قناة"];
-const recordResOptions = ["2MP", "5MP", "8MP"];
-const poeOptionsRec = ["بدون PoE", "4 منافذ PoE", "8 منافذ PoE", "16 منفذ PoE"];
+type BiOpt = { ar: string; en: string };
 
-const routerTypes = ["LTE 4G/5G", "راوتر واي فاي", "موجه موازنة تحميل VPN", "موجه الألياف الضوئية GPON", "تجهيزات الشبكة", "حل شبكي"];
-const routerBrands = ["TP-Link", "Cudy", "MikroTik", "ZyXEL", "Huawei"];
-const wifiOptions = ["WiFi 5", "AX1500", "AX3000", "AX5400", "WiFi 6", "WiFi 7"];
-const coverageOptions = ["120m²", "170m²", "250m²"];
-const antennaOptions = ["2 هوائيات", "4 هوائيات", "6 هوائيات", "8 هوائيات"];
-const simOptions = ["Nano SIM", "Dual Nano SIM", "بدون SIM"];
+const cameraLocations: BiOpt[] = [
+  { ar: "داخلية", en: "Indoor" },
+  { ar: "خارجية", en: "Outdoor" },
+];
+const cameraTypes: BiOpt[] = [
+  { ar: "IP", en: "IP" },
+  { ar: "تناظرية", en: "Analog" },
+];
+const brands: BiOpt[] = [
+  { ar: "Hikvision", en: "Hikvision" },
+  { ar: "Dahua", en: "Dahua" },
+  { ar: "Uniview", en: "Uniview" },
+  { ar: "TP-Link", en: "TP-Link" },
+];
+const resolutions: BiOpt[] = [
+  { ar: "2MP", en: "2MP" },
+  { ar: "4MP", en: "4MP" },
+  { ar: "5MP", en: "5MP" },
+  { ar: "8MP", en: "8MP" },
+];
+const lenses: BiOpt[] = [
+  { ar: "ثابتة 2.8mm", en: "Fixed 2.8mm" },
+  { ar: "ثابتة 3.6mm", en: "Fixed 3.6mm" },
+  { ar: "متغيرة 2.8-12mm", en: "Varifocal 2.8-12mm" },
+];
+const shapes: BiOpt[] = [
+  { ar: "رصاصة", en: "Bullet" },
+  { ar: "قبة", en: "Dome" },
+  { ar: "عين", en: "Eyeball" },
+];
+const audioOptions: BiOpt[] = [
+  { ar: "مع صوت", en: "Audio" },
+  { ar: "بدون صوت", en: "No Audio" },
+];
 
-const switchTypes = ["المحولات غير المُدارة", "التبديل المُدار عبر الويب", "التبديل المدارة الذكية", "مفتاح مُدار بالكامل", "مبدلات", "محولات إيثرنت", "محولات ProSAFE® جيجابت المُدارة", "محولات ProSAFE® Gigabit الذكية المُدارة الاحترافية", "ملحقات التبديل", "تجهيزات الشبكة"];
-const switchBrands = ["ZyXEL", "TP-Link", "Cisco", "MikroTik", "Netgear"];
-const portOptions = ["5 Ports", "8 Ports", "16 Ports", "24 Ports", "48 Ports"];
-const speedOptions = ["100Mbps", "1Gbps", "2.5Gbps", "10Gbps"];
-const layerOptions = ["L2", "L3", "L2+"];
-const poeOptionsSw = ["بدون PoE", "65W", "130W", "250W", "500W"];
-const sfpOptions = ["بدون SFP", "1 × SFP 1Gbps", "2 × SFP 1Gbps", "4 × SFP+ 10Gbps"];
+const recorderTypes: BiOpt[] = [
+  { ar: "NVR", en: "NVR" },
+  { ar: "DVR", en: "DVR" },
+];
+const channelOptions: BiOpt[] = [
+  { ar: "4 قناة", en: "4CH" },
+  { ar: "8 قناة", en: "8CH" },
+  { ar: "16 قناة", en: "16CH" },
+  { ar: "32 قناة", en: "32CH" },
+];
+const recordResOptions: BiOpt[] = [
+  { ar: "2MP", en: "2MP" },
+  { ar: "5MP", en: "5MP" },
+  { ar: "8MP", en: "8MP" },
+];
+const poeOptionsRec: BiOpt[] = [
+  { ar: "بدون PoE", en: "No PoE" },
+  { ar: "4 منافذ PoE", en: "4-Port PoE" },
+  { ar: "8 منافذ PoE", en: "8-Port PoE" },
+  { ar: "16 منفذ PoE", en: "16-Port PoE" },
+];
 
-const laptopBrands = ["ASUS", "Lenovo", "HP", "Dell", "Acer", "MSI"];
-const laptopSeries = ["VivoBook", "ThinkPad", "IdeaPad", "Pavilion", "Latitude", "Nitro"];
-const laptopModels = ["X1504VA-NJ379", "G15-5530", "E14 Gen 5"];
-const laptopScreenSizes = ["13.3\"", "14\"", "15.6\"", "16\"", "17.3\""];
-const laptopScreenRes = ["HD", "FHD", "2K", "QHD", "4K"];
-const laptopScreenTypes = ["IPS", "OLED", "TN", "VA"];
-const laptopProcessors = ["Intel Core i5 Gen 12", "Intel Core i7 Gen 13", "Intel Core Ultra 7", "AMD Ryzen 5", "AMD Ryzen 7"];
-const laptopStorageTypes = ["SSD", "NVMe SSD", "HDD"];
-const laptopStorageSizes = ["256GB", "512GB", "1TB", "2TB"];
-const laptopRam = ["8GB", "16GB", "32GB", "64GB"];
-const laptopOs = ["Windows 11 Home", "Windows 11 Pro", "FreeDOS", "Ubuntu"];
+const routerTypes: BiOpt[] = [
+  { ar: "LTE 4G/5G", en: "LTE 4G/5G" },
+  { ar: "راوتر واي فاي", en: "WiFi Router" },
+  { ar: "موجه موازنة تحميل VPN", en: "VPN Load Balancer" },
+  { ar: "موجه الألياف الضوئية GPON", en: "GPON Fiber" },
+  { ar: "تجهيزات الشبكة", en: "Network Equipment" },
+  { ar: "حل شبكي", en: "Network Solution" },
+];
+const routerBrands: BiOpt[] = [
+  { ar: "TP-Link", en: "TP-Link" },
+  { ar: "Cudy", en: "Cudy" },
+  { ar: "MikroTik", en: "MikroTik" },
+  { ar: "ZyXEL", en: "ZyXEL" },
+  { ar: "Huawei", en: "Huawei" },
+];
+const wifiOptions: BiOpt[] = [
+  { ar: "WiFi 5", en: "WiFi 5" },
+  { ar: "AX1500", en: "AX1500" },
+  { ar: "AX3000", en: "AX3000" },
+  { ar: "AX5400", en: "AX5400" },
+  { ar: "WiFi 6", en: "WiFi 6" },
+  { ar: "WiFi 7", en: "WiFi 7" },
+];
+const coverageOptions: BiOpt[] = [
+  { ar: "120m²", en: "120m²" },
+  { ar: "170m²", en: "170m²" },
+  { ar: "250m²", en: "250m²" },
+];
+const antennaOptions: BiOpt[] = [
+  { ar: "2 هوائيات", en: "2 Antennas" },
+  { ar: "4 هوائيات", en: "4 Antennas" },
+  { ar: "6 هوائيات", en: "6 Antennas" },
+  { ar: "8 هوائيات", en: "8 Antennas" },
+];
+const simOptions: BiOpt[] = [
+  { ar: "Nano SIM", en: "Nano SIM" },
+  { ar: "Dual Nano SIM", en: "Dual Nano SIM" },
+  { ar: "بدون SIM", en: "No SIM" },
+];
+
+const switchTypes: BiOpt[] = [
+  { ar: "المحولات غير المُدارة", en: "Unmanaged" },
+  { ar: "التبديل المُدار عبر الويب", en: "Web Managed" },
+  { ar: "التبديل المدارة الذكية", en: "Smart Managed" },
+  { ar: "مفتاح مُدار بالكامل", en: "Fully Managed" },
+  { ar: "مبدلات", en: "Switches" },
+  { ar: "محولات إيثرنت", en: "Ethernet Adapters" },
+  { ar: "محولات ProSAFE® جيجابت المُدارة", en: "ProSAFE® Gigabit Managed" },
+  { ar: "محولات ProSAFE® Gigabit الذكية المُدارة الاحترافية", en: "ProSAFE® Gigabit Smart Managed Pro" },
+  { ar: "ملحقات التبديل", en: "Switch Accessories" },
+  { ar: "تجهيزات الشبكة", en: "Network Equipment" },
+];
+const switchBrands: BiOpt[] = [
+  { ar: "ZyXEL", en: "ZyXEL" },
+  { ar: "TP-Link", en: "TP-Link" },
+  { ar: "Cisco", en: "Cisco" },
+  { ar: "MikroTik", en: "MikroTik" },
+  { ar: "Netgear", en: "Netgear" },
+];
+const portOptions: BiOpt[] = [
+  { ar: "5 Ports", en: "5 Ports" },
+  { ar: "8 Ports", en: "8 Ports" },
+  { ar: "16 Ports", en: "16 Ports" },
+  { ar: "24 Ports", en: "24 Ports" },
+  { ar: "48 Ports", en: "48 Ports" },
+];
+const speedOptions: BiOpt[] = [
+  { ar: "100Mbps", en: "100Mbps" },
+  { ar: "1Gbps", en: "1Gbps" },
+  { ar: "2.5Gbps", en: "2.5Gbps" },
+  { ar: "10Gbps", en: "10Gbps" },
+];
+const layerOptions: BiOpt[] = [
+  { ar: "L2", en: "L2" },
+  { ar: "L3", en: "L3" },
+  { ar: "L2+", en: "L2+" },
+];
+const poeOptionsSw: BiOpt[] = [
+  { ar: "بدون PoE", en: "No PoE" },
+  { ar: "65W", en: "65W" },
+  { ar: "130W", en: "130W" },
+  { ar: "250W", en: "250W" },
+  { ar: "500W", en: "500W" },
+];
+const sfpOptions: BiOpt[] = [
+  { ar: "بدون SFP", en: "No SFP" },
+  { ar: "1 × SFP 1Gbps", en: "1×SFP 1Gbps" },
+  { ar: "2 × SFP 1Gbps", en: "2×SFP 1Gbps" },
+  { ar: "4 × SFP+ 10Gbps", en: "4×SFP+ 10Gbps" },
+];
+
+const laptopBrands: BiOpt[] = [
+  { ar: "ASUS", en: "ASUS" },
+  { ar: "Lenovo", en: "Lenovo" },
+  { ar: "HP", en: "HP" },
+  { ar: "Dell", en: "Dell" },
+  { ar: "Acer", en: "Acer" },
+  { ar: "MSI", en: "MSI" },
+];
+const laptopSeries: BiOpt[] = [
+  { ar: "VivoBook", en: "VivoBook" },
+  { ar: "ThinkPad", en: "ThinkPad" },
+  { ar: "IdeaPad", en: "IdeaPad" },
+  { ar: "Pavilion", en: "Pavilion" },
+  { ar: "Latitude", en: "Latitude" },
+  { ar: "Nitro", en: "Nitro" },
+];
+const laptopModels: BiOpt[] = [
+  { ar: "X1504VA-NJ379", en: "X1504VA-NJ379" },
+  { ar: "G15-5530", en: "G15-5530" },
+  { ar: "E14 Gen 5", en: "E14 Gen 5" },
+];
+const laptopScreenSizes: BiOpt[] = [
+  { ar: "13.3\"", en: "13.3\"" },
+  { ar: "14\"", en: "14\"" },
+  { ar: "15.6\"", en: "15.6\"" },
+  { ar: "16\"", en: "16\"" },
+  { ar: "17.3\"", en: "17.3\"" },
+];
+const laptopScreenRes: BiOpt[] = [
+  { ar: "HD", en: "HD" },
+  { ar: "FHD", en: "FHD" },
+  { ar: "2K", en: "2K" },
+  { ar: "QHD", en: "QHD" },
+  { ar: "4K", en: "4K" },
+];
+const laptopScreenTypes: BiOpt[] = [
+  { ar: "IPS", en: "IPS" },
+  { ar: "OLED", en: "OLED" },
+  { ar: "TN", en: "TN" },
+  { ar: "VA", en: "VA" },
+];
+const laptopProcessors: BiOpt[] = [
+  { ar: "Intel Core i5 Gen 12", en: "Intel Core i5 Gen 12" },
+  { ar: "Intel Core i7 Gen 13", en: "Intel Core i7 Gen 13" },
+  { ar: "Intel Core Ultra 7", en: "Intel Core Ultra 7" },
+  { ar: "AMD Ryzen 5", en: "AMD Ryzen 5" },
+  { ar: "AMD Ryzen 7", en: "AMD Ryzen 7" },
+];
+const laptopStorageTypes: BiOpt[] = [
+  { ar: "SSD", en: "SSD" },
+  { ar: "NVMe SSD", en: "NVMe SSD" },
+  { ar: "HDD", en: "HDD" },
+];
+const laptopStorageSizes: BiOpt[] = [
+  { ar: "256GB", en: "256GB" },
+  { ar: "512GB", en: "512GB" },
+  { ar: "1TB", en: "1TB" },
+  { ar: "2TB", en: "2TB" },
+];
+const laptopRam: BiOpt[] = [
+  { ar: "8GB", en: "8GB" },
+  { ar: "16GB", en: "16GB" },
+  { ar: "32GB", en: "32GB" },
+  { ar: "64GB", en: "64GB" },
+];
+const laptopOs: BiOpt[] = [
+  { ar: "Windows 11 Home", en: "Windows 11 Home" },
+  { ar: "Windows 11 Pro", en: "Windows 11 Pro" },
+  { ar: "FreeDOS", en: "FreeDOS" },
+  { ar: "Ubuntu", en: "Ubuntu" },
+];
+
+// Helper: find bilingual option by Arabic value
+function findBiEn(opts: BiOpt[], arVal: string): string {
+  return opts.find((o) => o.ar === arVal)?.en || arVal;
+}
+
+// ============================================================
+// UNIFIED ENTERPRISE NAMING FORMATTER
+// Format: [Main Label] (attr1, attr2, attr3, ...)
+// ============================================================
+
+function cleanAttributes(attrs: (string | undefined | null)[]): string[] {
+  return attrs
+    .filter((a): a is string => !!a && a.trim() !== "")
+    .map((a) => a.trim())
+    .filter((a) => !a.includes("بدون") && !a.includes("No PoE") && !a.includes("No SFP") && !a.includes("No SIM") && !a.includes("No Audio"));
+}
+
+function formatProductName(label: string, attrs: (string | undefined | null)[]): string {
+  const cleaned = cleanAttributes(attrs);
+  if (cleaned.length === 0) return label;
+  return `${label} (${cleaned.join(", ")})`;
+}
 
 function SelectField({
   value,
@@ -105,7 +315,7 @@ function SelectField({
 }: {
   value: string;
   onChange: (v: string) => void;
-  options: string[];
+  options: BiOpt[];
   placeholder: string;
 }) {
   return (
@@ -119,8 +329,8 @@ function SelectField({
           {placeholder}
         </option>
         {options.map((opt) => (
-          <option key={opt} value={opt} className="bg-gray-900">
-            {opt}
+          <option key={opt.ar} value={opt.ar} className="bg-gray-900">
+            {opt.ar}
           </option>
         ))}
       </select>
@@ -192,43 +402,65 @@ export default function SmartProductNaming() {
 
   const arabicName = useMemo(() => {
     if (productType === "Camera") {
-      const shapeMap: Record<string, string> = {
-        رصاصة: "بتصميم رصاصة",
-        قبة: "بتصميم قبة",
-        عين: "بتصميم عين",
-      };
-      const audioText = cameraData.audio === "مع صوت" ? " مع صوت" : "";
-      return `كاميرا مراقبة ${cameraData.location} ${cameraData.cameraType} من ${cameraData.brand} بدقة ${cameraData.resolution} وعدسة ${cameraData.lens} ${shapeMap[cameraData.shape] || ""}${audioText}`;
+      const shapeMap: Record<string, string> = { رصاصة: "رصاصة", قبة: "قبة", عين: "عين" };
+      const audioText = cameraData.audio === "مع صوت" ? "صوت" : null;
+      return formatProductName(
+        `كاميرا مراقبة ${cameraData.cameraType}`,
+        [cameraData.location, cameraData.brand, cameraData.resolution, cameraData.lens, shapeMap[cameraData.shape], audioText]
+      );
     } else if (productType === "Recorder") {
-      return `جهاز تسجيل كاميرات ${recorderData.recorderType} من ${recorderData.brand} بعدد ${recorderData.channels} مداخل فيديو ودقة تسجيل ${recorderData.recordRes} مع ${recorderData.poe}`;
+      return formatProductName(
+        `مسجل كاميرات ${recorderData.recorderType}`,
+        [recorderData.brand, recorderData.channels, recorderData.recordRes, recorderData.poe]
+      );
     } else if (productType === "Router") {
-      return `راوتر ${routerData.routerType} من ${routerData.brand} ، واي فاي ${routerData.wifi}، حتى ${routerData.coverage} ، ${routerData.antennas} ، ${routerData.sim}`;
+      return formatProductName(
+        `راوتر ${routerData.routerType}`,
+        [routerData.brand, routerData.wifi, routerData.coverage, routerData.antennas, routerData.sim]
+      );
     } else if (productType === "Switch") {
-      const poeText = switchData.poe !== "بدون PoE" ? ` ، قدرة PoE ${switchData.poe}` : "";
-      return `سويتش ${switchData.switchType} من ${switchData.brand} ، ${switchData.ports} وسرعة ${switchData.speed} ${switchData.layer}${poeText} ، ${switchData.sfp}`;
+      const poeLabel = switchData.poe !== "بدون PoE" ? `PoE ${switchData.poe}` : null;
+      return formatProductName(
+        `سويتش مُدار`,
+        [switchData.brand, switchData.ports, switchData.speed, switchData.layer, poeLabel, switchData.sfp]
+      );
     } else {
-      return `لابتوب ${laptopData.brand} ${laptopData.series} ${laptopData.model} | شاشة ${laptopData.screenSize} بوصة ${laptopData.screenRes} ${laptopData.screenType} | معالج ${laptopData.processor} | ${laptopData.storageType} ${laptopData.storageSize} | RAM ${laptopData.ram} | ${laptopData.os}`;
+      return formatProductName(
+        "لابتوب",
+        [laptopData.brand, laptopData.series, laptopData.processor, `RAM ${laptopData.ram}`, `${laptopData.storageType} ${laptopData.storageSize}`, laptopData.os]
+      );
     }
   }, [productType, cameraData, recorderData, routerData, switchData, laptopData]);
 
   const englishName = useMemo(() => {
     if (productType === "Camera") {
-      const shapeMap: Record<string, string> = {
-        رصاصة: "Bullet",
-        قبة: "Dome",
-        عين: "Eyeball",
-      };
-      const audioText = cameraData.audio === "مع صوت" ? " Audio" : "";
-      return `${cameraData.brand} ${cameraData.resolution} ${cameraData.cameraType} ${shapeMap[cameraData.shape] || cameraData.shape} Camera ${cameraData.lens} ${cameraData.location}${audioText}`;
+      const audioText = cameraData.audio === "مع صوت" ? "Audio" : null;
+      return formatProductName(
+        `${findBiEn(cameraTypes, cameraData.cameraType)} Surveillance Camera`,
+        [findBiEn(cameraLocations, cameraData.location), findBiEn(brands, cameraData.brand), findBiEn(resolutions, cameraData.resolution), findBiEn(lenses, cameraData.lens), findBiEn(shapes, cameraData.shape), audioText]
+      );
     } else if (productType === "Recorder") {
-      return `${recorderData.brand} ${recorderData.recorderType} ${recorderData.channels} ${recorderData.recordRes} ${recorderData.poe}`;
+      return formatProductName(
+        `${findBiEn(recorderTypes, recorderData.recorderType)} Recorder`,
+        [findBiEn(brands, recorderData.brand), findBiEn(channelOptions, recorderData.channels), findBiEn(recordResOptions, recorderData.recordRes), findBiEn(poeOptionsRec, recorderData.poe)]
+      );
     } else if (productType === "Router") {
-      return `${routerData.brand} ${routerData.routerType} WiFi ${routerData.wifi} Coverage ${routerData.coverage} ${routerData.antennas} ${routerData.sim}`;
+      return formatProductName(
+        `${findBiEn(routerTypes, routerData.routerType)} Router`,
+        [findBiEn(routerBrands, routerData.brand), findBiEn(wifiOptions, routerData.wifi), findBiEn(coverageOptions, routerData.coverage), findBiEn(antennaOptions, routerData.antennas), findBiEn(simOptions, routerData.sim)]
+      );
     } else if (productType === "Switch") {
-      const poeText = switchData.poe !== "بدون PoE" ? ` PoE ${switchData.poe}` : "";
-      return `${switchData.brand} ${switchData.switchType} ${switchData.ports} ${switchData.speed} ${switchData.layer}${poeText} ${switchData.sfp}`;
+      const poeEn = findBiEn(poeOptionsSw, switchData.poe);
+      const poeLabel = !poeEn.includes("No PoE") ? poeEn : null;
+      return formatProductName(
+        `${findBiEn(switchTypes, switchData.switchType)} Switch`,
+        [findBiEn(switchBrands, switchData.brand), findBiEn(portOptions, switchData.ports), findBiEn(speedOptions, switchData.speed), findBiEn(layerOptions, switchData.layer), poeLabel, findBiEn(sfpOptions, switchData.sfp)]
+      );
     } else {
-      return `Laptop ${laptopData.brand} ${laptopData.series} ${laptopData.model} | ${laptopData.screenSize} ${laptopData.screenRes} ${laptopData.screenType} Display | ${laptopData.processor} | ${laptopData.storageType} ${laptopData.storageSize} | RAM ${laptopData.ram} | ${laptopData.os}`;
+      return formatProductName(
+        "Laptop",
+        [findBiEn(laptopBrands, laptopData.brand), findBiEn(laptopSeries, laptopData.series), findBiEn(laptopModels, laptopData.model), findBiEn(laptopProcessors, laptopData.processor), `RAM ${findBiEn(laptopRam, laptopData.ram)}`, `${findBiEn(laptopStorageTypes, laptopData.storageType)} ${findBiEn(laptopStorageSizes, laptopData.storageSize)}`, findBiEn(laptopOs, laptopData.os)]
+      );
     }
   }, [productType, cameraData, recorderData, routerData, switchData, laptopData]);
 
